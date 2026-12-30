@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/auth/app_auth_state.dart';
 import '../../core/courses/course_api_service.dart';
+import '../../core/links/strongstart.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/certificates/certificate_service.dart';
 import '../../core/certificates/course_certificate.dart';
@@ -229,6 +230,37 @@ class DashboardPage extends StatelessWidget {
                       ),
                       label: const Text(
                         "Command Center · Nigerian & British curricula",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                ],
+
+                // =========================
+                // StrongStart (AI Academy for Teens, web version only)
+                // =========================
+                if (showStrongStart && AppAuthState.isTeens) ...[
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: openStrongStart,
+                      icon: const Icon(Icons.fitness_center),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.nearWhite,
+                        side: const BorderSide(
+                            color: AppColors.nearWhite, width: 1.5),
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      label: const Text(
+                        "StrongStart · 60-day movement programme (13+)",
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,

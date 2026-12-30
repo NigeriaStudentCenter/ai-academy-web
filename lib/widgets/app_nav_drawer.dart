@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart'; // ✅ REQUIRED FOR GoRouter
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../core/auth/app_auth_state.dart';
+import '../core/links/strongstart.dart';
 import '../core/theme/app_colors.dart';
 
 class AppNavDrawer extends StatelessWidget {
@@ -98,6 +99,17 @@ class AppNavDrawer extends StatelessWidget {
                       icon: Icons.hub,
                       title: 'Command Center',
                       routeName: '/command-center',
+                    ),
+
+                  // StrongStart: web version only (see core/links/strongstart.dart).
+                  if (showStrongStart && AppAuthState.isTeens)
+                    ListTile(
+                      leading: const Icon(Icons.fitness_center),
+                      title: const Text('StrongStart (13+)'),
+                      onTap: () {
+                        Navigator.pop(context);
+                        openStrongStart();
+                      },
                     ),
 
                   const Divider(),

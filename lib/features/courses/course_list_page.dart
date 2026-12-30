@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/auth/app_auth_state.dart';
 import '../../core/courses/course_api_service.dart';
 import '../../core/courses/course_data.dart';
+import '../../core/links/strongstart.dart';
 import '../../core/theme/app_colors.dart';
 import '../../widgets/app_nav_drawer.dart';
 
@@ -101,6 +103,14 @@ class _CourseListPageState extends State<CourseListPage> {
             ),
           ].where((g) => g.$2.isNotEmpty).toList();
 
+          // Teens, web version only; the store builds leave it out.
+          final strongStart = showStrongStart &&
+              AppAuthState.isTeens &&
+              _category == null &&
+              'strongstart $strongStartSummary'
+                  .toLowerCase()
+                  .contains(_query.toLowerCase());
+
           return Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 760),
@@ -109,7 +119,7 @@ class _CourseListPageState extends State<CourseListPage> {
                   SliverToBoxAdapter(child: _searchBox()),
                   if (catalog.categories.length > 1)
                     SliverToBoxAdapter(child: _chips(catalog)),
-                  if (groups.isEmpty)
+                  if (groups.isEmpty && !strongStart)
                     const SliverToBoxAdapter(
                       child: Padding(
                         padding: EdgeInsets.all(32),
@@ -143,6 +153,8 @@ class _CourseListPageState extends State<CourseListPage> {
                       ),
                     ),
                   ],
+                  if (strongStart)
+                    const SliverToBoxAdapter(child: StrongStartCourse()),
                   const SliverToBoxAdapter(child: SizedBox(height: 32)),
                 ],
               ),
